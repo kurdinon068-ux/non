@@ -1,0 +1,382 @@
+/* ================= ڕێکخستنی سەرەکی ================= */
+:root {
+    --bg-color: #0a0a0a;
+    --accent-color: #f1c40f; /* ڕەنگی زەرد */
+    --text-color: #ffffff;
+    --card-bg: #1a1a1a;
+    --border-color: #333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Rabar', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* بۆ مۆبایل (وەک شاشەی سەرەکی) */
+.app-container {
+    width: 100%;
+    max-width: 450px;
+    height: 100vh;
+    max-height: 900px;
+    background-color: var(--bg-color);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ================= هێدەر (سەرەوە) ================= */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.menu-btn, .lang-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.menu-btn:hover, .lang-btn:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+/* ================= ناوەڕۆکی سەرەکی ================= */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 20px;
+    overflow-y: auto;
+}
+
+.main-content h1 {
+    color: var(--accent-color);
+    font-size: 28px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.description {
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #ccc;
+    margin-bottom: 25px;
+}
+
+/* ================= وێنەی پرۆفایل ================= */
+.profile-img {
+    width: 450px;        
+    height: 600px;       
+    max-width: 100%;     
+    border-radius: 15px; 
+    object-fit: cover;   
+    margin-bottom: 25px;
+    background-color: #1a1a1a;
+    display: block;
+    border: none;        
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+/* ================= سۆشیال میدیا ================= */
+.social-section {
+    text-align: center;
+    margin-bottom: 40px;
+    width: 100%;
+}
+
+.social-section h3 {
+    color: var(--accent-color);
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.social-icons a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.social-icons a i {
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: var(--accent-color);
+}
+
+.social-icons a:hover {
+    transform: translateY(-3px);
+}
+
+/* ================= ژمێرەری سەردانکەران ================= */
+.visitor-counter {
+    margin-top: auto;
+    border: 1px solid var(--border-color);
+    padding: 10px 20px;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #aaa; 
+    margin-bottom: 20px;
+}
+
+.visitor-counter i {
+    color: var(--accent-color); 
+}
+
+.visitor-counter #visitorCount {
+    color: var(--accent-color); 
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* ================= مێنیوی لاتەنیشت (Box) ================= */
+.sidebar {
+    position: absolute;
+    top: 0;
+    right: -100%; 
+    width: 280px;
+    height: 100%;
+    background-color: var(--bg-color);
+    border-left: 1px solid var(--accent-color);
+    z-index: 100;
+    transition: 0.4s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+}
+
+.sidebar.active {
+    right: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.sidebar-header h2 {
+    color: var(--accent-color);
+    font-size: 24px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.menu-items {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.menu-item {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.menu-item:hover {
+    border-color: var(--accent-color);
+    background-color: #222;
+}
+
+.menu-item i {
+    color: var(--accent-color);
+    font-size: 18px;
+}
+
+/* ================= پۆپ ئەپ (Popups) ================= */
+.popup-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 200;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.popup-overlay.active {
+    display: flex;
+}
+
+.popup-content {
+    background-color: var(--bg-color);
+    border: 1px solid var(--accent-color);
+    border-radius: 15px;
+    width: 90%;
+    max-width: 380px; 
+    padding: 20px;
+    position: relative;
+    animation: scaleUp 0.3s ease;
+    max-height: 80vh; 
+    overflow-y: auto; 
+}
+
+@keyframes scaleUp {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    color: var(--accent-color);
+    font-weight: bold;
+    font-size: 18px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.popup-close {
+    background: none;
+    border: none;
+    color: var(--accent-color);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.popup-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.popup-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--card-bg);
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.popup-link:hover {
+    border-color: var(--accent-color);
+}
+
+.popup-link i {
+    color: var(--accent-color);
+}
+
+/* ================= ستایلی تایبەت بۆ لیستی بەهرەکان ================= */
+.skills-category {
+    margin-bottom: 15px;
+}
+
+.skills-category h4 {
+    color: var(--accent-color);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-tag {
+    background-color: #222;
+    border: 1px solid #444;
+    color: #ddd;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.skill-tag:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+/* ================= ڕێکخستنی زمان (English) ================= */
+body.en-mode {
+    direction: ltr;
+}
+body.en-mode .sidebar {
+    right: auto;
+    left: -100%;
+    border-left: none;
+    border-right: 1px solid var(--accent-color);
+}
+body.en-mode .sidebar.active {
+    left: 0;
+}
+body.en-mode .popup-link {
+    flex-direction: row;
+}
+
+/* شاردنەوەی بەشەکان بۆ گۆڕینی زمان */
+.ku-text { display: block; }
+.en-text { display: none; }
+body.en-mode .ku-text { display: none; }
+body.en-mode .en-text { display: block; }

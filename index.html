@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homan Ali</title>
+    <!-- پەیوەندیکردن بە Font Awesome بۆ ئایکۆنەکان -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- پەیوەندیکردن بە فۆنتی کوردی -->
+    <link href="https://fonts.googleapis.com/css2?family=Rabar&display=swap" rel="stylesheet">
+    <!-- پەیوەندیکردن بە فایلی CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <div class="header">
+            <button class="menu-btn" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">ENG</button>
+        </div>
+
+        <div class="main-content">
+            <h1>About me</h1>
+            
+            <p class="description ku-text">
+              سلاف، ناڤێ من (هومان عەلى) ئەس ئاكنجیێ ناحيا شێلادزم خودانێ باورناما بەكالۆريۆسم ل بەشێ ئەندازيارى <br>ل پشكا كارەبا و كومپيوتەر 
+             
+            </p>
+            <p class="description en-text">
+                Hello, my name is (Homan Ali) I am a resident of Sheladze district. I have a bachelor's degree in engineering in the department of electricity and computer
+            </p>
+
+            <!-- تکایە ناوی وێنەکەت لێرەدا دابنێ (وەک: photo.jpg) -->
+            <img src="homanali.png" alt="Homan Ali" class="profile-img" id="profileImg">
+
+            <div class="social-section">
+                <h3>Social media</h3>
+                
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/homan_alii?fqnt=MXR5NTQzZTFxemRyOQ%3D%3D&utm_source=qr" target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="#" target="_blank">
+                        <i class="fa-brands fa-tiktok"></i>
+                        <span>TikTok</span>
+                    </a>
+                    <a href="https://www.youtube.com/@Eng_Homan" target="_blank">
+                        <i class="fa-brands fa-youtube"></i>
+                        <span>YouTube</span>
+                    </a>
+                    <a href="https://www.facebook.com/share/1H3WS6BcZy/?mibextid=wwXIfr" target="_blank">
+                        <i class="fa-brands fa-facebook"></i>
+                        <span>Facebook</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ژمێرەری سەردانکەران -->
+            <div class="visitor-counter">
+                <i class="fa-solid fa-eye"></i>
+                <span id="visitorCount">0</span>
+                <span class="ku-text">ژمارا سەرەدانا مالپەرى</span>
+                <span class="en-text">Number of website visits</span>
+            </div>
+        </div>
+
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Box</h2>
+                <button class="close-btn" onclick="toggleMenu()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="menu-items">
+                <div class="menu-item" onclick="openPopup('booksPopup')">
+                    <i class="fa-solid fa-book"></i>
+                    <span class="ku-text">پەرتووک</span>
+                    <span class="en-text">Books</span>
+                </div>
+                <div class="menu-item" onclick="openPopup('skillsPopup')">
+                    <i class="fa-solid fa-gears"></i>
+                    <span class="ku-text">شارەزاى</span>
+                    <span class="en-text">Skills</span>
+                </div>
+                <div class="menu-item" onclick="openPopup('infoPopup')">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span class="ku-text">زانیاری</span>
+                    <span class="en-text">Information</span>
+                </div>
+                <div class="menu-item" onclick="openPopup('contactPopup')">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span class="ku-text">پەیوەندی</span>
+                    <span class="en-text">Communication</span>
+                </div>
+                <div class="menu-item" onclick="openPopup('langPopup')">
+                    <i class="fa-solid fa-language"></i>
+                    <span class="ku-text">زمان</span>
+                    <span class="en-text">Language</span>
+                </div>
+                <!-- دوگمەی CV - تکایە لینکی گوگڵ درایڤەکەت لێرەدا دابنێ -->
+                <a href="https://drive.google.com/drive/folders/1SsWcx3PrKl6_titYnPHkTCueM8Gai1a3" target="_blank" class="menu-item">
+                    <i class="fa-solid fa-download"></i>
+                    <span>CV</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- پۆپ ئەپی پەرتووک -->
+        <div class="popup-overlay" id="booksPopup">
+            <div class="popup-content">
+                <div class="popup-header">
+                    <span class="ku-text">پەرتووک</span>
+                    <span class="en-text">Books</span>
+                    <button class="popup-close" onclick="closePopup('booksPopup')"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="popup-body">
+                    <a href="https://drive.google.com/drive/folders/1-GXRghzodJxbBuIaiPoK4_1KQ_5fbHGk" target="_blank" class="popup-link">
+                        <span class="ku-text">پەرتووكا ئەردوينو</span>
+                        <span class="en-text">Arduino's Book</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                    <a href="#" target="_blank" class="popup-link">
+                        <span class="ku-text">پەرتووکی دوویێ</span>
+                        <span class="en-text">Second book</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- پۆپ ئەپی بەهرەکان -->
+        <div class="popup-overlay" id="skillsPopup">
+            <div class="popup-content">
+                <div class="popup-header">
+                    <span class="ku-text">شارەزاى</span>
+                    <span class="en-text">Skills</span>
+                    <button class="popup-close" onclick="closePopup('skillsPopup')"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="popup-body">
+                    <div class="skills-category">
+                        <h4>Engineering & Simulation</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">MATLAB</span>
+                            <span class="skill-tag">Multisim</span>
+                            <span class="skill-tag">CST Studio</span>
+                            <span class="skill-tag">AutoCAD</span>
+                            <span class="skill-tag">Revit</span>
+                            <span class="skill-tag">PVsyst</span>
+                            <span class="skill-tag">LabVIEW</span>
+                            <span class="skill-tag">Arduino IDE</span>
+                        </div>
+                    </div>
+                    <div class="skills-category">
+                        <h4>Industrial Automation</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Siemens PLC – S7-1200 (TIA Portal)</span>
+                        </div>
+                    </div>
+                    <div class="skills-category">
+                        <h4>Networking & Security</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Cisco Packet Tracer</span>
+                            <span class="skill-tag">Wireshark</span>
+                        </div>
+                    </div>
+                    <div class="skills-category">
+                        <h4>Programming & AI</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">C++</span>
+                            <span class="skill-tag">Machine Learning</span>
+                            <span class="skill-tag">HTML & CSS</span>
+                        </div>
+                    </div>
+                    <div class="skills-category">
+                        <h4>Operating Systems</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Linux</span>
+                            <span class="skill-tag">Windows</span>
+                        </div>
+                    </div>
+                    <div class="skills-category">
+                        <h4>Creative Suite</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Photoshop</span>
+                            <span class="skill-tag">Premiere Pro</span>
+                        </div>
+                    </div>
+                    <div class="skills-category">
+                        <h4>Office Productivity</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">MS Word</span>
+                            <span class="skill-tag">Excel</span>
+                            <span class="skill-tag">PowerPoint</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- پۆپ ئەپی زانیاری -->
+        <div class="popup-overlay" id="infoPopup">
+            <div class="popup-content">
+                <div class="popup-header">
+                    <span class="ku-text">زانیاری</span>
+                    <span class="en-text">Information</span>
+                    <button class="popup-close" onclick="closePopup('infoPopup')"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="popup-body">
+                    <a href="https://drive.google.com/drive/folders/16_H3h94nw1WKi_GPst6sq27YO1j8gcci" target="_blank" class="popup-link">
+                        <span class="ku-text">کۆمپیوتەر</span>
+                        <span class="en-text">Computer</span>
+                        <i class="fa-solid fa-laptop"></i>
+                    </a>
+                    <a href="https://drive.google.com/drive/folders/1DlmtSxyi7UZfg9BOYlVw9WngQiEvGrI3" target="_blank" class="popup-link">
+                        <span class="ku-text">کارەبا</span>
+                        <span class="en-text">Electrical</span>
+                        <i class="fa-solid fa-bolt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- پۆپ ئەپی پەیوەندی -->
+        <div class="popup-overlay" id="contactPopup">
+            <div class="popup-content">
+                <div class="popup-header">
+                    <span class="ku-text">پەیوەندی</span>
+                    <span class="en-text">Communication</span>
+                    <button class="popup-close" onclick="closePopup('contactPopup')"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="popup-body">
+                    <a href="mailto:homanali375@gmail.com" class="popup-link">
+                        <span class="ku-text">ناردنی ئیمەیڵ</span>
+                        <span class="en-text">Send an email</span>
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+                    <a href="https://t.me/contact/1796734098:CbLoQ0zDmTpKANed" target="_blank" class="popup-link">
+                        <span class="ku-text">تێلێگرام</span>
+                        <span class="en-text">Telegram</span>
+                        <i class="fa-brands fa-telegram"></i>
+                    </a>
+                    <a href="https://wa.me/9647503750975?s=p" target="_blank" class="popup-link">
+                        <span class="ku-text">واتساپ</span>
+                        <span class="en-text">WhatsApp</span>
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- پۆپ ئەپی زمان -->
+        <div class="popup-overlay" id="langPopup">
+            <div class="popup-content">
+                <div class="popup-header">
+                    <span class="ku-text">زمان</span>
+                    <span class="en-text">Language</span>
+                    <button class="popup-close" onclick="closePopup('langPopup')"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="popup-body">
+                    <div class="popup-link" onclick="setLanguage('ku')" style="cursor:pointer;">
+                        <span class="ku-text">کوردی</span>
+                        <span class="en-text">Kurdish</span>
+                        <i class="fa-solid fa-check" id="checkKu"></i>
+                    </div>
+                    <div class="popup-link" onclick="setLanguage('en')" style="cursor:pointer;">
+                        <span class="ku-text">ئینگلیزی</span>
+                        <span class="en-text">English</span>
+                        <i class="fa-solid fa-check" id="checkEn" style="display:none; color: var(--accent-color);"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- پەیوەندیکردن بە فایلی JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
